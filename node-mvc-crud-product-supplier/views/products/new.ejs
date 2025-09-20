@@ -1,0 +1,27 @@
+<%- include("../partials/header") %>
+<h2>Thêm Product</h2>
+<form action="/products" method="POST">
+  <div class="mb-3">
+    <label class="form-label">Tên</label>
+    <input type="text" name="name" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Giá</label>
+    <input type="number" name="price" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Số lượng</label>
+    <input type="number" name="quantity" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Supplier</label>
+    <select name="supplierId" class="form-control">
+      <% suppliers.forEach(s => { %>
+        <option value="<%= s._id %>"><%= s.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-success">Lưu</button>
+  <a href="/products" class="btn btn-secondary">Hủy</a>
+</form>
+<%- include("../partials/footer") %>
